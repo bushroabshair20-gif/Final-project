@@ -1,0 +1,51 @@
+---
+title: "Final Project"
+author: "Bushro Abshair"
+date: "2026-04-20"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library(ggplot2)
+library(tidyverse)
+```
+## Data Frame 
+```{r}
+Spend<-data.frame(
+  Date=c("April 4", "April 6", "April 7", "April 8", "April 9","April 10", "April 11", "April 12", "April 13", "April 14", "April 16", "April 17", "April 18"),
+  Amount=c(30.26, 62.87, 42.19, 6.26, 21.86, 31.69, 18.60, 89.46, 35.63, 234.40, 52.11, 37.65, 95.37)
+)
+
+ggplot(Spend, aes(x= Date, y= Amount))+
+  geom_bar(stat= "identity", fill= "lightblue")+
+  labs(
+    title= "Money Spend Per Day",
+    x= "Date",
+    y= "Amount Spend ($)"
+  )+
+  theme_minimal()+
+  theme(axis.text.x=element_text(angle=45, hjust=1))
+
+```
+
+## Statistical test
+
+$H_0: /mu_{weekend} /le /mu_{weekday}$
+
+$H_a: /mu_{weekend} > /mu_{weekday}$
+```{r}
+Spend$day_type<-c("Weekend","Weekday","Weekday","Weekday","Weekday","Weekday","Weekend","Weekend","Weekday","Weekday","Weekday","Weekday","Weekend"
+)
+
+Spend$day_type<-factor(Spend$day_type, levels=c("Weekend", "Weekday"))
+
+t.test(Amount ~ day_type, data= Spend, alternative="greater")
+```
+
+Fail to reject the $H_0$ null hypothesis because the p value is 0.4984 so its greater than 0.05
